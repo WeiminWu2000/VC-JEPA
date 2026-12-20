@@ -1,0 +1,17 @@
+{
+  "inputs": {
+    "comparison/vendor/models.ckpt": "9f40bf324d3d0084c4b288d06f5af4fddd12206e2a3f022551d12e89e33a0ea9",
+    "comparison/vendor/scFoundation-main/model/OS_scRNA_gene_index.19264.tsv": "bb337ea195d94e7b033543abc02a42e7060d6562eba97deb077f7dcecec62661",
+    "comparison/vendor/scFoundation-main/model/pretrainmodels/mae_autobin.py": "b68161adf0f6b5be8a0353f8d6f3c00519689498e5cf7a62e4e762a67854ca8f",
+    "comparison/vendor/scFoundation-main/model/pretrainmodels/transformer.py": "dfa1b30e6da09bb25f7c1c05c9d5f41a4a26799f8b250b87f0d187c4373b286c"
+  },
+  "plan": "607063acd87450d4d548504980c701806eb2dd81e949cea0c1f664bcd077f91c",
+  "original": "0107b101fbbc4bdf047b2477fe54afb1ae18a71a7d77d542cbc351d85ef62626",
+  "test": "b53748b550197be894ceac1dd0522593704b9ec038126cc09fb36ce7e4efda27",
+  "outputs": {
+    "PCA_native.npz": "ccf866152e2be02b963d08ebb00c0225cc12a15b67d77e03255b8fd87ebd709a",
+    "scFoundation_native.npz": "66d6a1dcb645df2f4eed4deff8655a49983a6092ed385ecd1178f8cb8bf6a3ad",
+    "PCA_shared.npz": "e7bc5511f6079ca8d990daac457bbd46e47a0d325a0e251721b60dd34d5eb415",
+    "scFoundation_shared.npz": "f3399e9088a0e24656177bbd449bab61d414df3972f7a25404cff464c5c2d27c"
+  }
+}

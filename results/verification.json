@@ -1,0 +1,14 @@
+{
+  "offline": [
+    {
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "donors": 2,
+  "verified": "Both color modes, each panel, donor selection, shared-label counts, table, neighbors, effects, masks, RNG and hashes"
+}

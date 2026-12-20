@@ -1,0 +1,14 @@
+{
+  "arm": "B",
+  "seed": 17,
+  "training_seconds": 256.41345764137805,
+  "wall_seconds": 302.9207868054509,
+  "cache_seconds": 3.602728247642517e-05,
+  "peak_vram": 577898496,
+  "trainable_parameters": 2103809,
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "checkpoint_hash": "eda8c2b4e9e050e2434772c8c37d560aa066fdc5a9d77a1a47caa98e5adadb06",
+  "initial": "92db9c2b2685ef95a650dfc4ba9c2e0036a5f38ed24e507d141c33f2dfe6fc1e",
+  "steps": 780,
+  "protocol": "0107b101fbbc4bdf047b2477fe54afb1ae18a71a7d77d542cbc351d85ef62626"
+}

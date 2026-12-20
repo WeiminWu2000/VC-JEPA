@@ -1,0 +1,179 @@
+{
+  "title": "Can cells find their own kind?",
+  "status": "Local protocol lock, no external registration",
+  "cohort": "GSE164378 RNA only, Zenodo 22883697",
+  "split": {
+    "train": [
+      "P4",
+      "P5",
+      "P3",
+      "P8",
+      "P7"
+    ],
+    "validation": [
+      "P2"
+    ],
+    "test": [
+      "P6",
+      "P1"
+    ]
+  },
+  "selection": "ascending SHA256(cell-jepa-v1/ID), >=100 expressed vocabulary genes, up to 2000 per person",
+  "training_cap": 2000,
+  "seeds": [
+    17,
+    42,
+    73
+  ],
+  "projected_full_hours": 0.9115513025689873,
+  "tier": "full",
+  "backbone": "wanglab/scGPT-human a24c237737a40f3720f75abb555489e9fe753be6, post-norm, CLS after layer 12",
+  "inputs": "51 bins over expressed matched genes with scGPT randomized ties, first 64 SHA256 bits of bin/ID and gene/ID for PCG64, sample <=600 plus CLS, PAD=-2, mask=-1",
+  "mask": "floor(0.4*n) without replacement, first 64 SHA256 bits mask/seed/epoch/ID, epochs 0..4",
+  "mask_hash": {
+    "17_0": "349a41264a355064f7b2244221455e5a5bea5ea26c5d804c48af710e36d7adf4",
+    "17_1": "2c85a227c7384c7ab24e7cf8d10efad48cb9777feb754615e85d8a9c268f72ae",
+    "17_2": "ab17a70d4e78b1e200d68effbaef8a459aa22b5617b13c04858cb15b7d26d2df",
+    "17_3": "ebb40195d321f9a9376dfb6ee99055a63c4b5d966e4b1595ada957d5a975719b",
+    "17_4": "0a4db7b78a2ba8b386967315217308a6bc8895e0d5226a4b180e472ce7785641",
+    "42_0": "2b7a6c6523dab8303660d633d49f6f965fca9bfabd770f874799e6101332de80",
+    "42_1": "c3b10bf86b6717f28449d5e3cdf38c5a91eccd8708f50496ee19bff8db5875ea",
+    "42_2": "5e299c3239362bdcd809c8fb9cb83ade350d3695bf9a10a4f2ef6f72af9a4939",
+    "42_3": "8f2efd708e58c96faabcdeb647f1f62a28d4c096996d76c1ec773b7765a704a9",
+    "42_4": "4c45dde9aacc22ccf59de52cc7f78c3cd523a00e5b1880e1842816e5f20aa353",
+    "73_0": "0270f3c129780c7e3536130522559919a7ef38862c11df60f9843e43e81edd70",
+    "73_1": "e19680dcc9bfbeb66fac7833ddbe74276ef684953053fb6c8f6c9c191af23e34",
+    "73_2": "7855822b0f792079d12176bf9d72ff6be287c31696a546873e3c61df5b92a625",
+    "73_3": "6d94e239fccd3c3a5ebb8806865413e9d2d25e99130f59a21751c377b2bd4f81",
+    "73_4": "976f93cf2698c24d832560dcc8a61ceaaaa21254418ed31875c1e74c0f6219bb"
+  },
+  "training": "AdamW lr 0.0001 x 0.9 per epoch, wd 0.01, clip 1, batch 64 drop tail after permutation, 5 epochs final only, bf16 autocast, frozen prefix eval, shared dropout 0.2, fixed validation reconstruction",
+  "arms": {
+    "A": "original once",
+    "B": "per-cell masked MSE of residual/50",
+    "C": "B + 0.2 mean(1-cosine(512-256 GELU LayerNorm-512 predictor, clean EMA CLS)), EMA 0.99 after step"
+  },
+  "profile": {
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "micro": 16,
+    "B": {
+      "initial": "92db9c2b2685ef95a650dfc4ba9c2e0036a5f38ed24e507d141c33f2dfe6fc1e",
+      "step_seconds": 0.342329428717494,
+      "cells_per_second": 186.95442059939214,
+      "peak_bytes": 556308992,
+      "loss": [
+        0.090716652572155,
+        0.0
+      ],
+      "names": [
+        "online.transformer_encoder.layers.11.self_attn.in_proj_weight",
+        "online.transformer_encoder.layers.11.self_attn.in_proj_bias",
+        "online.transformer_encoder.layers.11.self_attn.out_proj.weight",
+        "online.transformer_encoder.layers.11.self_attn.out_proj.bias",
+        "online.transformer_encoder.layers.11.linear1.weight",
+        "online.transformer_encoder.layers.11.linear1.bias",
+        "online.transformer_encoder.layers.11.linear2.weight",
+        "online.transformer_encoder.layers.11.linear2.bias",
+        "online.transformer_encoder.layers.11.norm1.weight",
+        "online.transformer_encoder.layers.11.norm1.bias",
+        "online.transformer_encoder.layers.11.norm2.weight",
+        "online.transformer_encoder.layers.11.norm2.bias",
+        "online.decoder.fc.0.weight",
+        "online.decoder.fc.0.bias",
+        "online.decoder.fc.2.weight",
+        "online.decoder.fc.2.bias",
+        "online.decoder.fc.4.weight",
+        "online.decoder.fc.4.bias"
+      ],
+      "count": 2103809
+    },
+    "C": {
+      "initial": "92db9c2b2685ef95a650dfc4ba9c2e0036a5f38ed24e507d141c33f2dfe6fc1e",
+      "step_seconds": 0.5925949841737748,
+      "cells_per_second": 107.99956413608861,
+      "peak_bytes": 646089216,
+      "loss": [
+        0.090716652572155,
+        0.9502662420272827
+      ],
+      "names": [
+        "online.transformer_encoder.layers.11.self_attn.in_proj_weight",
+        "online.transformer_encoder.layers.11.self_attn.in_proj_bias",
+        "online.transformer_encoder.layers.11.self_attn.out_proj.weight",
+        "online.transformer_encoder.layers.11.self_attn.out_proj.bias",
+        "online.transformer_encoder.layers.11.linear1.weight",
+        "online.transformer_encoder.layers.11.linear1.bias",
+        "online.transformer_encoder.layers.11.linear2.weight",
+        "online.transformer_encoder.layers.11.linear2.bias",
+        "online.transformer_encoder.layers.11.norm1.weight",
+        "online.transformer_encoder.layers.11.norm1.bias",
+        "online.transformer_encoder.layers.11.norm2.weight",
+        "online.transformer_encoder.layers.11.norm2.bias",
+        "online.decoder.fc.0.weight",
+        "online.decoder.fc.0.bias",
+        "online.decoder.fc.2.weight",
+        "online.decoder.fc.2.bias",
+        "online.decoder.fc.4.weight",
+        "online.decoder.fc.4.bias",
+        "predictor.0.weight",
+        "predictor.0.bias",
+        "predictor.2.weight",
+        "predictor.2.bias",
+        "predictor.3.weight",
+        "predictor.3.bias"
+      ],
+      "count": 2367233
+    }
+  },
+  "evaluation": "Test donors independently, clean L2 CLS, omit missing celltype.l1, scipy cdist exact Euclidean 15-NN stable ties, undirected binary union, deterministic graph seed 42, leidenalg RBConfiguration resolution 1 seed 42 iterations -1. Arithmetic NMI, ARI, (1+Euclidean ASW)/2 averaged. Equal donor weights then mean paired C-B. Report sign of mean, mixed signs and all seed gains separately, C-A secondary.",
+  "demo": {
+    "donor": "P6",
+    "seed": 42,
+    "default": "first stable cell hash",
+    "umap": "independent Euclidean n_neighbors=15 min_dist=0.1 2D random_state=42, center RMS-scale and orthogonal alignment by ID"
+  },
+  "diagnostics": "First 64 training rows, fixed seed 42 epoch 0. Matched vs one-position cyclic shift. Entropy rank of centered singular values. Validation seed 42 epoch 0.",
+  "cache": "C only, deterministic FP32 frozen clean prefix. Updated EMA last block recomputed each step. Wall time includes validation, training_seconds includes cache and optimization.",
+  "precision": "BF16 autocast training, FP32 clean inference. AdamW betas 0.9/0.999 eps 1e-8. Predictor CPU seed 1000+seed.",
+  "interpretation": "Mean >0 supports directional hypothesis. Both signs indicate inconsistency. Every paired delta >0 indicates all-seed gain. A is a single reference.",
+  "files": {
+    "data/audit.json": "14a97065b5df8ada20304ac04948cd1ec94921214343e501b9846268ee056c77",
+    "data/labels.csv": "3c99ae9df5726e56d065726ce7772455df689b0dbfe2471ffa7bba7292af953b",
+    "data/plan_17_0.npz": "9534da3b7e258a62c5f478320215a9dbda7b03e34c587e72cc0cf5a04b861e52",
+    "data/plan_17_1.npz": "c22fe263905080282a015533729b1349887c2a9d520e823f63491feb33079fea",
+    "data/plan_17_2.npz": "54b44214e22aa26cecec972fbab1005ee4059692ccceb0c071806875a4b1e6ac",
+    "data/plan_17_3.npz": "250370092f7d24b8804e1c935970aad44e61ce3864a966c3913ed25287659979",
+    "data/plan_17_4.npz": "2eb1590ec28d9116ae0b27cd5d7c4e7675e303aa3956dd2ff4a32148c380d8ee",
+    "data/plan_42_0.npz": "036ad9501d44be5ebfd23c96d6e4713814b038d7cbbd17ab56b8e4775fce45ed",
+    "data/plan_42_1.npz": "1671560ce4bb8a3456afb16cbef5b63e25c1eeb392a9b8cc227600ec748418f5",
+    "data/plan_42_2.npz": "e17964639ba66e1f19eb7d55df6ae177210dba3f970c4c12fca96110921566fa",
+    "data/plan_42_3.npz": "3daea2a710788c938d4441bfba868a3522468fa56c7ee53f52ce9a79b45698b9",
+    "data/plan_42_4.npz": "6b48f5de5977b841834fee45bf7a4240f3a973add3ee525bae724f89f5407f23",
+    "data/plan_73_0.npz": "175f5e3d8395ffc4a10ff9a09990cc7aa9a5ab7e2886a9d78d675db3f3b23792",
+    "data/plan_73_1.npz": "bffd1d780d359ac37ccb8d9c3e546a46903b947a56feec77a8cffd0a6fe2c6d6",
+    "data/plan_73_2.npz": "fd22b7e74100a6844369fa6528aeecd7b2066fa87bba60ea20fbf03d020c74e7",
+    "data/plan_73_3.npz": "f40347cc1db7500d365cd464703ff1486d180521022b167c72d4fdf9d6a7904f",
+    "data/plan_73_4.npz": "9f4c88ff6cfba1e33c47211ddf585bd8cfd3a6bb7d2e264183ec210cf628518c",
+    "data/test.csv": "d3fe83a966184dcf8b7066d5371b7c037073c87f13957aaaa74a3bdf0726b37c",
+    "data/test.npz": "b53748b550197be894ceac1dd0522593704b9ec038126cc09fb36ce7e4efda27",
+    "data/test_counts.npz": "7ff6b8556ab7ed689329a01fe0766e80a6eddadaaa7d5a1b70d82c49f6e85b6f",
+    "data/train.csv": "6481c816d523f2023b6a77f963327742b7ee3b89353d233b8c5340ca894d1013",
+    "data/train.npz": "8a9cf7d946cd228f83339968dcd00aa3e0b7da03d00658c5b94c29e4ddbd0855",
+    "data/train_counts.npz": "f95661b03884c9f675699d2c0408a057da76049bf2a1025ffc3260656f9ea0ce",
+    "data/validation.csv": "6a49ad6a672fcb9e46b80149ee02e31b24c682d602cce65773f4aa5185802d55",
+    "data/validation.npz": "beb728ef2d5aded02b971f9c4ef63af9d7958340c400623ed2e5d969d848cbd7",
+    "data/validation_counts.npz": "f0b696d65d7e37a65987ed50232308149a6b49bd56d6b39bece4679076866c74",
+    "raw/args.json": "c18e075e018140cb8b2d9029387b9de26607a5ce6a8ccabd6ead70cd76b95d60",
+    "raw/best_model.pt": "6cb5d451ab5c4b33eb673adbe4fddc61d2389df1b89b7651a9fe2e557572b922",
+    "raw/rna.h5ad": "52155143ffdd755ef6dcabde0b128657b830cde8bde11690301141d8a8a7711e",
+    "raw/vocab.json": "acca93d114ca62c3f0f50debbd23e8c87f0714f4737764454f6b2b13f2e8580f",
+    "requirements.txt": "e37f567d9e3e8121fd6c55cc8b974f0e2cedf3062f3ffce12754407ec3ec0e9d",
+    "common.py": "8c7087bb4613f837cdd72861023d7f5cb85549b31306743c98a24016c6f9b973",
+    "model.py": "9bc3d454f63daa782b399460290c540127df71e42a3cf62b8f976feb23c53654",
+    "train.py": "dd51870347478ccd2b218c2ec71d0d40ef8e4dd65b727f0b2dd36457e9b031e9",
+    "prepare.py": "3adf940d0d7a09b3ec99c6b8487014ec084c473b3a08adc0fe5cd7c7f9c71445",
+    "lock.py": "64c7c1f56352304ce32f1f589d4663f65672c7ea508c59c19b92e986f81d56d6",
+    "evaluate.py": "2cf8091bcb302735259431e5b387b21cbb30bbc374910baf8daecc6371081418",
+    "logs/load.json": "7718cab3ff23b84020bdd9282d36959d7f9c36e0d46d1854f8667a627971ce78"
+  }
+}

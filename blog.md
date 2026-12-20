@@ -1,0 +1,47 @@
+# Can cells find their own kind?
+
+**Cell-JEPA · Research notes · Weimin Wu**
+
+*Adding a second prediction task to scGPT improved cell-type clustering in all three training seeds. Why does the first map look like a loss?*
+
+[Explore the cells offline](demo/index.html) · [See the numbers](#what-changed-across-three-seeds) · [Read the methods](REPORT.md)
+
+Open the demo and click **Reveal cell types**. The selected cell is a monocyte. All 15 of its nearest neighbors are monocytes too. All three panels give the same answer.
+
+That first cell makes the task look easy. Now look at the scores above the maps. The original model leads, and the model we hoped would improve cell identity comes last. We chose this donor and training seed before seeing the results. Keep that example in mind.
+
+![Three independent maps of the same 2,000 cells, with the selected monocyte and its neighbors marked](demo/figure.png)
+
+*Figure 1. The first held-out donor, seed 42. Colors show clusters local to each panel. We aligned the maps by cell ID for display. Distances and apparent movement between maps have no biological interpretation.*
+
+## What should a cell model predict?
+
+In [Genome-JEPA](https://weiminwu2000.github.io/blog/genome-jepa.html), we asked a model to infer a representation of a complete DNA sequence from part of it. A cell presents a related question. If you hide some gene expression measurements, can the model still recognize what kind of cell it sees?
+
+We started from [scGPT](https://github.com/bowang-lab/scGPT) and sampled up to 600 expressed genes per cell. We kept their names visible and hid 40% of their values during training.
+
+Ordinary continued pretraining (CPT) asks the model to estimate each missing value. Inspired by [Cell-JEPA](https://arxiv.org/abs/2602.02093), we added a second task. A slowly updated teacher sees every value in the sampled set. The student tries to predict the teacher’s summary of the cell from the partial view. Both students see the same cells, in the same order, with the same values hidden.
+
+## What changed across three seeds?
+
+The [Hao study](https://doi.org/10.5281/zenodo.22883697) sampled eight people at three visits. We trained on five people, monitored reconstruction on one and held out two. We kept every visit from each person together. At test time we used clean inputs and compared the resulting groups with cell-type annotations.
+
+Our score, AvgBIO, combines two measures of agreement between clusters and annotations with a measure of how well the annotated types separate in embedding space. Each donor gets equal weight.
+
+| Training seed | Donor 1 gain | Donor 2 gain | Mean gain |
+|---|---:|---:|---:|
+| 17 | +0.00441 | +0.03180 | +0.01811 |
+| 42 | −0.00332 | +0.01850 | +0.00759 |
+| 73 | −0.00323 | +0.04829 | +0.02253 |
+
+**JEPA raised AvgBIO from 0.60021 to 0.61628**, above the original checkpoint’s 0.60552. The opening map captured a real decline. For that seed, the gain on the second donor more than offset it. Across seeds, almost the entire average improvement came from that second person.
+
+![Paired effects for each seed and scores for the original, adapted and external models](results/comparison/evidence.svg)
+
+*Figure 2. Diamonds show donor means. The dashed line marks zero improvement. The external comparisons were added after the paired experiment.*
+
+## How close are the alternatives?
+
+Frozen scFoundation scored 0.61816 and PCA scored 0.61834 using their native inputs. Restricting scFoundation to the sampled genes lowered its score to 0.57370. Different preprocessing and training histories matter here.
+
+JEPA took 1.29 times as long to train as CPT. Three seeds show that the average gain survived changes in training randomness. The next question is how often it survives a change of donor.

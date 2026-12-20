@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can cells find their own kind?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f0;color:#172e31;font:15px/1.4 "DejaVu Sans",sans-serif}main{max-width:1600px;margin:auto;padding:20px 42px}header,.tools,.head,.row,.controls,.footer{display:flex;align-items:center;justify-content:space-between;gap:14px}h1,h2,p{margin:0}h1{font:normal 46px/1.12 Georgia,"DejaVu Serif",serif;letter-spacing:-1.7px;margin:6px 0 8px}h2{font-size:19px;letter-spacing:-.5px}small,.tag{font: bold 12px/1.35 "DejaVu Sans Mono",monospace;letter-spacing:1.3px;color:#26746a;text-transform:uppercase}.desc,.note,footer{color:#486064}.tools{align-self:flex-end;flex-wrap:wrap;margin-bottom:3px}button,select{font:inherit;font-weight:600;padding:10px 15px;border:1px solid #a4b7b2;border-radius:7px;background:white;color:#173b3a;cursor:pointer}button{background:#145e53;color:white;border-color:#145e53;min-width:182px}button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #f4a447}button[aria-pressed=true]{background:#233a45}#panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:21px 0 10px}article,section{background:#fff;border:1px solid #d2ddd8;border-radius:12px;overflow:hidden}article{padding:15px 18px 11px}.head b{display:inline-block;font:700 12px "DejaVu Sans Mono",monospace;background:#e6f1ed;padding:5px 8px;border-radius:5px;margin-right:9px;color:#216259}.value{font-variant-numeric:tabular-nums;font-size:14px;color:#51666a}canvas{display:block;width:100%;height:clamp(225px,32vh,345px);touch-action:pan-y;cursor:crosshair}.row{font-size:13px;border-top:1px solid #e3ebe7;padding-top:9px;color:#475f60}.row strong{color:#184e47}#legend{display:flex;gap:8px 17px;align-items:center;flex-wrap:wrap;font-size:13px;min-height:22px}i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}.controls{font-size:14px;margin:7px 0 14px;flex-wrap:wrap;gap:6px}#cell{font-family:"DejaVu Sans Mono",monospace;color:#1c615b}#legend span{white-space:nowrap}.bottom{display:grid;grid-template-columns:1.07fr 1fr;gap:15px}section{padding:14px 20px}.effect{display:flex;align-items:center;justify-content:space-between;gap:10px}.effect b{font:700 23px "DejaVu Sans Mono",monospace;color:#145e53}.chart{width:100%;height:173px;display:block}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;font-size:13px}th,td{padding:2px 5px;border-bottom:1px solid #e4eae7}th{font-weight:500;color:#53706c}th:first-child,td:first-child{text-align:left;padding-left:0}td:last-child{font-weight:bold;color:#155d54}tr:last-child td{border:0}.note,footer{font-size:12px}.note{margin:4px 0 5px}footer{margin-top:12px;line-height:1.6}.table{overflow-x:auto}.summary{margin:4px 0 6px;font-size:13px;color:#40585b}
+@media(max-width:1100px){main{padding:24px}header{align-items:flex-start;flex-direction:column}.tools{align-self:auto}h1{font-size:37px}article{padding:12px}.head,.row{flex-wrap:wrap;gap:4px}.bottom{grid-template-columns:1fr}canvas{height:240px}}
+@media(max-width:760px){main{padding:18px 12px}#panels{grid-template-columns:1fr;gap:10px;margin-top:12px}h1{font-size:33px}body{font-size:14px}.tools{gap:9px;justify-content:flex-start}button,select{padding:9px 11px;min-width:0}.desc{font-size:13px}canvas{height:252px}section{padding:13px 10px}.effect{flex-wrap:wrap}.chart{height:auto}th,td{font-size:11px;padding:4px 2px}h2{font-size:17px}.controls{align-items:flex-start;flex-direction:column}#legend{gap:5px 10px}.value{font-size:12px}.row{font-size:12px}.tools{position:sticky;top:0}footer{font-size:11px}}
+</style></head>
+<body><main>
+<header><div><div class="tag">Cell &nbsp; / &nbsp; scGPT · Hao PBMC &nbsp; / &nbsp; Held-out donors</div>
+<h1>Can cells find their own kind?</h1>
+<p class="desc">Select a cell to compare its 15 nearest neighbors in each embedding. Reveal annotations to check who matches.</p></div>
+<div class="tools"><select id="donor" aria-label="Test donor"><option value="0">Donor 1</option><option value="1">Donor 2</option></select><button type="button" id="reveal" aria-pressed="false">Reveal cell types</button></div></header>
+<div id="panels"></div>
+<div class="controls"><div><strong id="cell"></strong> &nbsp; <span id="mode"></span></div><div id="legend"></div></div>
+<div class="bottom"><section><div class="effect"><h2>Paired effect &nbsp;·&nbsp; C − B</h2><b id="mean"></b></div>
+<p class="summary" id="effectText"></p>@@SVG@@</section>
+<section><h2>AvgBIO by run</h2><p class="note">Equal weight per donor. Higher scores indicate closer agreement with cell types.</p>
+<div class="table"><table><thead><tr><th>Run</th><th>NMI</th><th>ARI</th><th>ASW¹</th><th>AvgBIO</th></tr></thead><tbody id="scores"></tbody></table></div></section></div>
+<footer>Maps show clean RNA inputs for one donor. B and C use seed 42. Independent UMAPs are aligned by cell ID for display only. Global distances and movements across maps have no biological interpretation.<br>¹ ASW is scaled to (1 + silhouette) / 2. AvgBIO averages NMI, ARI and scaled ASW in embedding space. Source · Hao et al. (2021), GSE164378 · A. J. Ashford, UniVI RNA release, CC BY 4.0.</footer>
+</main>
+<script id="payload" type="application/json">@@JSON@@</script>
+<script>
+const data=JSON.parse(document.getElementById('payload').textContent),$=s=>document.getElementById(s);
+const palette=['#226db5','#e78b24','#159776','#ba5685','#7558be','#92a326','#bd4b3c','#23a6b4','#9f653c','#677c92','#9f8f18','#c762af'];
+const names=['Original','CPT','CPT + JEPA'], keys=['A','B42','C42'];
+let current=data.maps[0],selected=0,revealed=false;
+const color=(a,i)=>revealed?palette[data.types.indexOf(current.labels[i])]:palette[(a.clusters[i]+a.index*3)%palette.length];
+const signed=x=>(x>=0?'+':'−')+Math.abs(x).toFixed(5);
+const s=data.results;
+$('mean').textContent=signed(s.mean);
+$('effectText').textContent='Mean change in AvgBIO across '+Object.keys(s.paired).length+' paired seeds · '+s.positive+' positive. Zero marks no change.';
+for (const [k,r] of Object.entries(s.average)){
+ const row=document.createElement('tr');row.dataset.key=k;
+ [k==='A'?'A · Original':k[0]+' · '+k.slice(1),...['NMI','ARI','ASW_scaled','AvgBIO'].map(m=>r[m].toFixed(5))].forEach(v=>{const cell=document.createElement('td');cell.textContent=v;row.append(cell)});
+ $('scores').append(row);
+}
+function draw(a,j){
+ const canvas=$('plot'+j),w=canvas.clientWidth,h=canvas.clientHeight,dpr=window.devicePixelRatio||1;
+ canvas.width=w*dpr;canvas.height=h*dpr;
+ const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);
+ const x=a.xy.map(p=>p[0]),y=a.xy.map(p=>p[1]);
+ const xmin=Math.min(...x),xmax=Math.max(...x),ymin=Math.min(...y),ymax=Math.max(...y);
+ const scale=Math.min((w-26)/(xmax-xmin||1),(h-26)/(ymax-ymin||1));
+ a.screen=a.xy.map(([x,y])=>[w/2+scale*(x-(xmax+xmin)/2),h/2+scale*(y-(ymax+ymin)/2)]);
+ const circle=(i,r,fill,line,width)=>{ctx.beginPath();ctx.arc(...a.screen[i],r,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();if(line){ctx.strokeStyle=line;ctx.lineWidth=width;ctx.stroke()}};
+ ctx.globalAlpha=.7;
+ a.screen.forEach((p,i)=>circle(i,2.35,color(a,i)));
+ ctx.globalAlpha=1;
+ const neighbors=a.neighbors[selected];
+ for(const i of neighbors){circle(i,4.6,'white','#122f35',1.2);circle(i,3.3,color(a,i))}
+ circle(selected,8,'#fff','#102b33',2.6);circle(selected,5,color(a,selected));
+ $('match'+j).textContent=revealed?neighbors.filter(i=>current.labels[i]===current.labels[selected]).length+' / 15 same type':'15 neighbors';
+ $('detail'+j).textContent=revealed?current.labels[selected]:'Local cluster '+(a.clusters[selected]+1);
+ $('score'+j).textContent='AvgBIO '+s.donors[keys[j]][Number($('donor').value)].AvgBIO.toFixed(4);
+}
+function paint(){
+ $('cell').textContent='Cell '+current.ids[selected];
+ $('mode').textContent=revealed?'Reference types':'Cluster colors are local to each panel.';
+ $('legend').replaceChildren();
+ if(revealed)data.types.forEach((t,i)=>{let span=document.createElement('span'),dot=document.createElement('i');dot.style.background=palette[i];span.append(dot,t);$('legend').append(span)});
+ else $('legend').textContent=current.ids.length.toLocaleString('en')+' cells · seed 42 · ring marks the selected cell';
+ current.arms.forEach((a,j)=>{a.index=j;draw(a,j)});
+}
+names.forEach((name,j)=>{
+ const box=document.createElement('article');
+ box.innerHTML='<div class="head"><h2><b>'+keys[j][0]+'</b>'+name+'</h2><span class="value" id="score'+j+'"></span></div><canvas id="plot'+j+'" tabindex="0" aria-label="'+name+' cell map, arrow keys select cells"></canvas><div class="row"><span id="detail'+j+'"></span><strong id="match'+j+'"></strong></div>';
+ $('panels').append(box);
+ $('plot'+j).onclick=e=>{let best=Infinity;current.arms[j].screen.forEach(([x,y],i)=>{let d=(x-e.offsetX)**2+(y-e.offsetY)**2;if(d<best){best=d;selected=i}});paint()};
+ $('plot'+j).onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();selected=(selected+(e.key==='ArrowRight'?1:-1)+current.ids.length)%current.ids.length;paint()}};
+});
+$('reveal').onclick=()=>{revealed=!revealed;$('reveal').setAttribute('aria-pressed',String(revealed));$('reveal').textContent=revealed?'Show clusters':'Reveal cell types';paint()};
+$('donor').onchange=()=>{current=data.maps[+$('donor').value];selected=0;paint()};
+window.addEventListener('resize',paint);paint();
+</script></body></html>
