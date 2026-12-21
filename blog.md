@@ -65,3 +65,13 @@ All eight donors improved with JEPA. The smallest gain was 0.00401 AvgBIO and th
 The harder question was whether we needed a trained adapter at all. Combining PCA and frozen scGPT directly scored 0.57951. PCA on the sampled genes alone reached 0.59665. The loss clearly helped the adapter, yet a simpler representation still recovered the annotated groups more accurately.
 
 [See the external results for all eight donors](results/kang/README.md)
+
+## How much should the model change a complete cell?
+
+Our training task hides RNA, but the final clustering task gives the model the complete profile. We wanted the network to correct missing information without rewriting a good representation when the information was already there. So we added a penalty whenever the adapter made a large correction to a clean cell. Both the control and JEPA model received that penalty.
+
+We froze the models and tested them on 25,020 cells from 13 people in the Wilk cohort. JEPA improved the score for 11 people. Most of the average gain came from tighter grouping of cells with the same annotation. The result varied across training runs. One of the three seeds gave a small average loss.
+
+The strongest reference combined two features we already had, frozen scGPT and PCA. It scored 0.63459, compared with 0.62594 for the new JEPA model. We have evidence that the prediction task helps a matched adapter. We still have no evidence that the trained system beats every simpler option.
+
+[Explore all 14 paired comparisons on Wilk](results/wilk/README.md)
