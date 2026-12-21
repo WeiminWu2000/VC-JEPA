@@ -1,0 +1,50 @@
+{
+  "B17": {
+    "clean": 0.12653332948684692,
+    "masked": 0.07559999823570251,
+    "cosine": 0.3325650691986084,
+    "initial": "4337d91792ea80023c0f39142e9c55462af8540da00e3215ae6d8f482aa3e397",
+    "sha": "9bda2cbd8b4593c5d9e0a6647ec45580ab87e73d78f4bbcfe36153efc004b3a4",
+    "steps": 780
+  },
+  "C17": {
+    "clean": 0.3710666596889496,
+    "masked": 0.1863333284854889,
+    "cosine": 0.9450376629829407,
+    "initial": "4337d91792ea80023c0f39142e9c55462af8540da00e3215ae6d8f482aa3e397",
+    "sha": "6805d76f9f2c9fc43fb633d117af1eee30fa553f308cccfc7770b048d94c3186",
+    "steps": 780
+  },
+  "B42": {
+    "clean": 0.1260666698217392,
+    "masked": 0.07720000296831131,
+    "cosine": 0.40104004740715027,
+    "initial": "9db400a33bcae69725a2c619c1fccb4192e46a983774f25966accc59da7b9f37",
+    "sha": "d9bc6bd9b487cdb6566a1e4746327ade9e84a55c3e8193b23d38b3ca82c21f0f",
+    "steps": 780
+  },
+  "C42": {
+    "clean": 0.3699333369731903,
+    "masked": 0.18320000171661377,
+    "cosine": 0.9441448450088501,
+    "initial": "9db400a33bcae69725a2c619c1fccb4192e46a983774f25966accc59da7b9f37",
+    "sha": "61a45928c66581d3d517a8d17db668fe84004f32fbef5df8fd5cbf216c35b785",
+    "steps": 780
+  },
+  "B73": {
+    "clean": 0.11926666647195816,
+    "masked": 0.07320000231266022,
+    "cosine": 0.41919875144958496,
+    "initial": "3017a24fdd1ae508d85a4c9a4b09569263d6dea4e66c93a1caaef06dc65d2b68",
+    "sha": "b25b30e5aac02d7dbbfd51e4216fa1d1a51b5f7fae06a49e6c7e478eaf23e5e1",
+    "steps": 780
+  },
+  "C73": {
+    "clean": 0.3654666841030121,
+    "masked": 0.18119999766349792,
+    "cosine": 0.9441028237342834,
+    "initial": "3017a24fdd1ae508d85a4c9a4b09569263d6dea4e66c93a1caaef06dc65d2b68",
+    "sha": "d06b721be85d1357034e2cb55d893d90a02d1a3ce5b9dcfac3ed6908ea3ffacb",
+    "steps": 780
+  }
+}

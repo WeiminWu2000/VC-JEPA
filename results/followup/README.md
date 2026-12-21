@@ -56,3 +56,5 @@ done
 ```
 
 The original evaluator wrote the donor scores and then failed to serialize a NumPy boolean. The reporting wrapper converts that value to a Python boolean and runs the locked evaluator. It verifies the existing file hashes on resume. Reproductions write to pipeline/followup/results, separate from the published score tables.
+
+[Subsequent label-free development on P4](development/README.md)

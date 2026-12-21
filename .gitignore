@@ -30,3 +30,5 @@ __pycache__/
 /pipeline/followup/runs/
 /pipeline/followup/results/
 /pipeline/followup/*.json
+/pipeline/followup/development/runs/
+/pipeline/followup/development/denoise/
