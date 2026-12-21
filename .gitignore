@@ -33,3 +33,6 @@ __pycache__/
 /pipeline/followup/development/runs/
 /pipeline/followup/development/denoise/
 /pipeline/followup/development/repeatable/
+
+/pipeline/kang/cache/
+/pipeline/kang/results/
