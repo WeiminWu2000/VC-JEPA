@@ -14,8 +14,9 @@ device = "cuda"
 
 
 class Student(nn.Module):
-    def __init__(self):
+    def __init__(self, bounded=False):
         super().__init__()
+        self.bounded = bounded
         self.net = nn.Sequential(
             nn.Linear(562, 256),
             nn.LayerNorm(256),
@@ -29,7 +30,13 @@ class Student(nn.Module):
         nn.init.normal_(self.head.weight, std=0.01)
 
     def forward(self, x):
-        return F.normalize(F.normalize(x[:, 512:], dim=1) + self.net(x), dim=1)
+        anchor = F.normalize(x[:, 512:], dim=1)
+        delta = self.net(x)
+        if self.bounded:
+            # Keep only the tangent component, with norm strictly below 0.2.
+            delta = delta - (delta * anchor).sum(1, keepdim=True) * anchor
+            delta = delta / torch.sqrt(1 + 25 * delta.square().sum(1, keepdim=True))
+        return F.normalize(anchor + delta, dim=1)
 
 
 def reliability():
@@ -45,8 +52,13 @@ def reliability():
     return weights.astype("f")
 
 
-def run(weighted=False):
+def run(weighted=False, bounded=False, anchored=False):
+    assert sum((weighted, bounded, anchored)) <= 1
     dest = out.parent / "repeatable" if weighted else out
+    if bounded:
+        dest = out.parent / "bounded"
+    if anchored:
+        dest = out.parent / "anchored"
     dest.mkdir(exist_ok=True, parents=True)
     g, y, _, n = get_tokens("fit")
     with np.load(D / "fit_teacher.npz") as data:
@@ -87,7 +99,7 @@ def run(weighted=False):
                 )
         for arm in "C" if weighted else "BC":
             torch.manual_seed(seed)
-            model = Student().to(device)
+            model = Student(bounded=bounded).to(device)
             model.head.weight.data[:, 50].copy_(bias)
             init = signature(model)
             opt = torch.optim.AdamW(model.parameters(), lr=0.0005, weight_decay=0.01)
@@ -101,6 +113,10 @@ def run(weighted=False):
                     err = (w[:, :50] * h[r]).sum(1) + w[:, 50] - values[ix[r], c]
                     rec = (err.square() / mask.sum(1)[r]).sum() / 64
                     loss = rec
+                    if anchored:
+                        # Apply the same clean identity penalty to both arms.
+                        clean_delta = model.net(clean[ix])
+                        loss = loss + 0.2 * clean_delta.square().sum(1).mean()
                     if arm == "C":
                         j = 1 - (h * target[ix]).sum(1).mean()
                         if step == 0:
@@ -118,6 +134,11 @@ def run(weighted=False):
                     )
                     opt.step()
                 opt.param_groups[0]["lr"] *= 0.9
+            if bounded or anchored:
+                if arm == "B":
+                    stream = torch.cuda.get_rng_state()
+                else:
+                    assert torch.equal(stream, torch.cuda.get_rng_state())
             model.eval()
             key = arm + str(seed)
             path = dest / (key + ".pt")
@@ -146,4 +167,7 @@ def run(weighted=False):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("--weighted", action="store_true")
-    run(cli.parse_args().weighted)
+    cli.add_argument("--bounded", action="store_true")
+    cli.add_argument("--anchored", action="store_true")
+    args = cli.parse_args()
+    run(args.weighted, args.bounded, args.anchored)

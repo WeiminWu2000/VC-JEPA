@@ -49,3 +49,36 @@ After direct training, run the following commands in the same environment.
 ```
 
 The export writes six TorchScript adapters to followup/development/denoise/encoders. Each expects frozen 512-dimensional normalized scGPT CLS and 50 unnormalized PCA scores projected using the original P4 training transform. It returns 50 unit-normalized coordinates. The upstream scGPT and PCA transforms are separate dependencies. No decoder or teacher is needed. [Reload checks](verification.json) cover all 1,000 development cells per adapter and a single-cell call. Maximum absolute deviation from the training implementation was below 0.0000002.
+
+## Can the adapter preserve clean neighborhoods while correcting masked inputs?
+
+After the Kang analysis, we trained two further matched variants on the same 10,000 Hao P4 cells. Neither run reads Kang inputs, test donors or annotations. We kept the same masks, seed pairs, optimizer, 780 updates and reconstruction loss. Each pair shares an initial parameter hash and finishes with matching CUDA random states.
+
+* **Bounded correction** removes the component of the learned residual parallel to the unit PC vector. The remaining vector $u$ becomes $u/\sqrt{1+25\|u\|^2}$. This caps the correction norm at 0.2. We checked the cosine bound on all clean inputs and all masked development views.
+* **Clean input penalty** uses the original unrestricted residual. Both arms add 0.2 times the mean squared norm of the correction on the corresponding clean training input, with dropout active. This encourages the model to keep complete inputs close to PCA. Only the JEPA arm also predicts the clean unit PC vector from the masked view.
+
+Here the same 1,000 development cells are masked five ways per seed. Recovery is the fraction of the clean PCA reference's 15 nearest training cells retrieved by each representation. Clean–masked ARI compares Leiden partitions before and after masking. Mask–mask ARI averages all ten pairs of masked partitions per seed. No column uses annotated cell types.
+
+| Representation | Clean recovery | Masked recovery | Clean–masked ARI | Mask–mask ARI |
+|---|---:|---:|---:|---:|
+| PCA | 100.00% | 18.47% | 0.5391 | 0.9110 |
+| Centered scGPT | 5.47% | 1.92% | 0.6885 | 0.6441 |
+| Direct control | 12.39% | 7.47% | 0.6201 | 0.6186 |
+| Direct JEPA | 36.88% | 18.47% | 0.7113 | 0.6802 |
+| Bounded control | 77.07% | 19.87% | 0.5683 | 0.7111 |
+| Bounded JEPA | 58.96% | 18.09% | 0.6333 | 0.6276 |
+| Clean penalty control | 97.54% | 10.96% | 0.6725 | 0.7044 |
+| Clean penalty JEPA | 92.36% | 30.44% | 0.6860 | 0.7093 |
+
+The clean penalty gave JEPA the best masked recovery in all 15 views. The smallest paired gains were 11.10 percentage points over PCA and 18.15 over the matched control. It retained fewer clean neighbors than the matched control. Its clean–masked partition agreement remained below direct JEPA. Matching PCA neighborhoods does not establish better cell-type clustering. All measurements reuse one development donor. A new cohort is needed to test the primary biological endpoint independently.
+
+[Per-mask measurements](robustness.json) · [Bounded training](bounded.json) · [Clean penalty training](anchored.json) · [Encoder reload checks](anchored_export.json)
+
+After the direct model run, use the same pipeline environment.
+
+```bash
+.venv/bin/python followup/development/denoise.py --bounded
+.venv/bin/python followup/development/denoise.py --anchored
+.venv/bin/python followup/development/robustness.py
+.venv/bin/python followup/development/export.py --anchored
+```

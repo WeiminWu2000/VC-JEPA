@@ -36,3 +36,6 @@ __pycache__/
 
 /pipeline/kang/cache/
 /pipeline/kang/results/
+/pipeline/followup/development/bounded/
+/pipeline/followup/development/anchored/
+/pipeline/followup/development/robustness.json

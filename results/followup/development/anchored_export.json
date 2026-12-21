@@ -1,0 +1,32 @@
+{
+  "B17": {
+    "source": "92c8e7050d5e49068992bdd1937108f0ebc7327929168e5dc485793353bef593",
+    "artifact": "db4239b18371f449ac7a8d551f4c8078b4ee7feb483523114d0b0eda3b819dd2",
+    "max_error": 1.1920928955078125e-07
+  },
+  "C17": {
+    "source": "eb9799bfc7a68b4c34352d8cedbe0cd536e34d99cec9f92acb55a5d160818f63",
+    "artifact": "5b47f3dc4953eb8088c5998038caf07bf144f241757d3fc97fd1e20bb8f5e4ec",
+    "max_error": 1.1920928955078125e-07
+  },
+  "B42": {
+    "source": "8be8809ce71d5ec5fac921dd799cd94963f4674501e05e358156eb4289d81f42",
+    "artifact": "76cac9877ead13abca0bd13e40892814fadc667b0c851ce5e18d81b46136d5e8",
+    "max_error": 1.7881393432617188e-07
+  },
+  "C42": {
+    "source": "8341ed9e489f1f22c0ecf410db78917054e2a0107cc87b03696f3c7e5350f8f1",
+    "artifact": "1c61f87ed448ecf3777b6d61f30a84c44694937d1046b6168d73f75c6b41033f",
+    "max_error": 1.7881393432617188e-07
+  },
+  "B73": {
+    "source": "fc268225bfb195b35f24e3645d1a9401629d59ba845ff491ac54642c0c6bd79c",
+    "artifact": "53e53ffab5ea69d340be54ffa7e11ac02cfd4708d15e1db4a3725efcabacee38",
+    "max_error": 1.1920928955078125e-07
+  },
+  "C73": {
+    "source": "02081206928b227feab4ed9b6c60449d3ddc544f5dc486647f82d33e0408e8f3",
+    "artifact": "699ec101d919d3806c45351521a09cc565f4ed0615a66ab9b23c8cd68a9ac8ca",
+    "max_error": 1.1920928955078125e-07
+  }
+}

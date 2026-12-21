@@ -1,6 +1,6 @@
 """Export the direct paired encoders. Verify deployed outputs on P4 only."""
 
-
+import argparse
 import numpy as np
 import torch
 from torch import nn
@@ -28,9 +28,10 @@ class Inference(nn.Module):
 
 
 @torch.inference_mode()
-def main():
+def main(anchored=False):
+    source = out.parent / "anchored" if anchored else out
     torch.set_num_threads(4)
-    folder = out / "encoders"
+    folder = source / "encoders"
     folder.mkdir(exist_ok=True)
     with np.load(D / "fit_cls_clean.npz") as a, np.load(D / "fit_rna_clean.npz") as b:
         assert a["order"].item() == b["order"].item()
@@ -39,13 +40,13 @@ def main():
     features, _ = load_view("fit", "clean", centers)
     inputs = torch.tensor(cls[10000:]), torch.tensor(pcs[10000:])
     assert [tuple(t.shape) for t in inputs] == [(1000, 512), (1000, 50)]
-    weights = read(out / "diagnostics.json")
+    weights = read(source / "diagnostics.json")
     summary = {}
     for seed in SEEDS:
         assert weights[f"B{seed}"]["initial"] == weights[f"C{seed}"]["initial"]
         for arm in "BC":
             key = f"{arm}{seed}"
-            path = out / (key + ".pt")
+            path = source / (key + ".pt")
             assert sha(path) == weights[key]["sha"]
             model = Student().eval()
             model.net.load_state_dict(
@@ -78,4 +79,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--anchored", action="store_true")
+    main(parser.parse_args().anchored)
