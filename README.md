@@ -4,6 +4,8 @@
 
 [Read the blog](blog.md) · [Download the offline demo](https://raw.githubusercontent.com/WeiminWu2000/Cell-JEPA/main/demo/index.html) · [Methods and results](REPORT.md) · [Reproduce the pilot](#reproduce-the-pilot)
 
+**Five-donor follow-up.** A revised adapter gained 0.03749 AvgBIO from JEPA (5/5 donors, one-sided p = 0.03125). It trailed native PCA by 0.08383 and lost 0.00710 against its matched control on the original split. [See the separate analysis](results/followup/README.md).
+
 ## Does the JEPA objective help?
 
 **Adding JEPA improved held-out AvgBIO by 0.01608 over ordinary continued pretraining.** The paired gain was positive for all three seeds after averaging the two donors equally. Donor 1 changed by −0.00071 on average and donor 2 improved by +0.03287.

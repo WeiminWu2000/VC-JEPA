@@ -45,3 +45,13 @@ Our score, AvgBIO, combines two measures of agreement between clusters and annot
 Frozen scFoundation scored 0.61816 and PCA scored 0.61834 using their native inputs. Restricting scFoundation to the sampled genes lowered its score to 0.57370. Different preprocessing and training histories matter here.
 
 JEPA took 1.29 times as long to train as CPT. Three seeds show that the average gain survived changes in training randomness. The next question is how often it survives a change of donor.
+
+## What happened when we changed the prediction target?
+
+In a second experiment we asked the model to predict where a cell sits among its neighbors. We built a map from clean training cells, hid some of each cell's RNA, and asked a small network to recover its position. We gave the same network the same inputs and training budget in a control run that only reconstructed expression.
+
+JEPA helped on all five held-out donors. The average gain was 0.03749 AvgBIO. Yet even the improved model scored 0.08383 below native PCA. On the original two-donor split, the gain disappeared.
+
+That leaves a narrower finding. Predicting a clean neighborhood helped this particular adapter on the five-donor split. For the original pilot, the simpler approach of updating the last scGPT block still gave us the strongest JEPA result.
+
+[Inspect each comparison and the exact donor test](results/followup/README.md)

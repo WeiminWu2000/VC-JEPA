@@ -24,3 +24,9 @@ __pycache__/
 /pipeline/comparison/*.json
 /pipeline/comparison/*.svg
 /pipeline/comparison/*.csv
+/pipeline/followup/cache/
+/pipeline/followup/logs/
+/pipeline/followup/original/
+/pipeline/followup/runs/
+/pipeline/followup/results/
+/pipeline/followup/*.json

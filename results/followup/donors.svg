@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="390" viewBox="0 0 900 390">
+<rect width="900" height="390" fill="#f8fafc" rx="16"/>
+<g font-family="Arial, sans-serif" fill="#162638">
+<text x="27" y="36" text-anchor="start" font-size="23" font-weight="700">Where did JEPA help?</text>
+<text x="27" y="62" text-anchor="start" font-size="16" font-weight="400">Each dot shows one donor’s AvgBIO difference after averaging three seeds.</text>
+<text x="27" y="97" text-anchor="start" font-size="14" font-weight="700">Comparator</text>
+<text x="380" y="97" text-anchor="middle" font-size="14" font-weight="700">Comparator higher</text>
+<text x="648" y="97" text-anchor="middle" font-size="14" font-weight="700">JEPA higher</text>
+<text x="871" y="97" text-anchor="end" font-size="14" font-weight="700">Mean</text>
+<path d="M324.0 110 V350" stroke="#d6dfe8"/>
+<text x="324.0" y="373" text-anchor="middle" font-size="13" font-weight="400">-0.10</text>
+<path d="M416.5 110 V350" stroke="#d6dfe8"/>
+<text x="416.5" y="373" text-anchor="middle" font-size="13" font-weight="400">-0.05</text>
+<path d="M509 110 V350" stroke="#637485"/>
+<text x="509" y="373" text-anchor="middle" font-size="13" font-weight="400">0</text>
+<path d="M601.5 110 V350" stroke="#d6dfe8"/>
+<text x="601.5" y="373" text-anchor="middle" font-size="13" font-weight="400">+0.05</text>
+<path d="M694.0 110 V350" stroke="#d6dfe8"/>
+<text x="694.0" y="373" text-anchor="middle" font-size="13" font-weight="400">+0.10</text>
+<path d="M786.5 110 V350" stroke="#d6dfe8"/>
+<text x="786.5" y="373" text-anchor="middle" font-size="13" font-weight="400">+0.15</text>
+<text x="27" y="132" text-anchor="start" font-size="15" font-weight="700">Matched adapter</text>
+<text x="871" y="132" text-anchor="end" font-size="15" font-weight="700">+0.03749</text>
+<path d="M555.4844311799044 127 H632.5757642455072" stroke="#8297ac" stroke-width="2"/>
+<circle cx="568.705886196488" cy="121" r="5" fill="#00796f" stroke="white"><title>Donor 1, +0.03227</title></circle>
+<circle cx="556.9220274642975" cy="124" r="5" fill="#00796f" stroke="white"><title>Donor 2, +0.02590</title></circle>
+<circle cx="632.5757642455072" cy="127" r="5" fill="#00796f" stroke="white"><title>Donor 3, +0.06680</title></circle>
+<circle cx="555.4844311799044" cy="130" r="5" fill="#00796f" stroke="white"><title>Donor 4, +0.02513</title></circle>
+<circle cx="578.1289809948377" cy="133" r="5" fill="#00796f" stroke="white"><title>Donor 5, +0.03737</title></circle>
+<text x="27" y="166" text-anchor="start" font-size="15" font-weight="400">Original reconstruction</text>
+<text x="871" y="166" text-anchor="end" font-size="15" font-weight="700">-0.04740</text>
+<path d="M346.43882571854874 161 H469.7588951126849" stroke="#8297ac" stroke-width="2"/>
+<circle cx="444.4477847895955" cy="155" r="5" fill="#ad5136" stroke="white"><title>Donor 1, -0.03489</title></circle>
+<circle cx="346.43882571854874" cy="158" r="5" fill="#ad5136" stroke="white"><title>Donor 2, -0.08787</title></circle>
+<circle cx="449.3285097947438" cy="161" r="5" fill="#ad5136" stroke="white"><title>Donor 3, -0.03225</title></circle>
+<circle cx="396.55476465982616" cy="164" r="5" fill="#ad5136" stroke="white"><title>Donor 4, -0.06078</title></circle>
+<circle cx="469.7588951126849" cy="167" r="5" fill="#ad5136" stroke="white"><title>Donor 5, -0.02121</title></circle>
+<text x="27" y="200" text-anchor="start" font-size="15" font-weight="400">Frozen scGPT</text>
+<text x="871" y="200" text-anchor="end" font-size="15" font-weight="700">-0.05163</text>
+<path d="M306.21849901495625 195 H520.2982222267966" stroke="#8297ac" stroke-width="2"/>
+<circle cx="445.1465951300955" cy="189" r="5" fill="#ad5136" stroke="white"><title>Donor 1, -0.03452</title></circle>
+<circle cx="306.21849901495625" cy="192" r="5" fill="#ad5136" stroke="white"><title>Donor 2, -0.10961</title></circle>
+<circle cx="440.28937374837454" cy="195" r="5" fill="#ad5136" stroke="white"><title>Donor 3, -0.03714</title></circle>
+<circle cx="355.45873818195895" cy="198" r="5" fill="#ad5136" stroke="white"><title>Donor 4, -0.08300</title></circle>
+<circle cx="520.2982222267966" cy="201" r="5" fill="#00796f" stroke="white"><title>Donor 5, +0.00611</title></circle>
+<text x="27" y="234" text-anchor="start" font-size="15" font-weight="400">PCA · native</text>
+<text x="871" y="234" text-anchor="end" font-size="15" font-weight="700">-0.08383</text>
+<path d="M278.20104721785935 229 H441.9504862659166" stroke="#8297ac" stroke-width="2"/>
+<circle cx="366.5376750678051" cy="223" r="5" fill="#ad5136" stroke="white"><title>Donor 1, -0.07701</title></circle>
+<circle cx="311.67514157635514" cy="226" r="5" fill="#ad5136" stroke="white"><title>Donor 2, -0.10666</title></circle>
+<circle cx="371.23445069267456" cy="229" r="5" fill="#ad5136" stroke="white"><title>Donor 3, -0.07447</title></circle>
+<circle cx="441.9504862659166" cy="232" r="5" fill="#ad5136" stroke="white"><title>Donor 4, -0.03624</title></circle>
+<circle cx="278.20104721785935" cy="235" r="5" fill="#ad5136" stroke="white"><title>Donor 5, -0.12476</title></circle>
+<text x="27" y="268" text-anchor="start" font-size="15" font-weight="400">PCA · shared</text>
+<text x="871" y="268" text-anchor="end" font-size="15" font-weight="700">+0.12406</text>
+<path d="M644.2824713385537 263 H785.9184507565867" stroke="#8297ac" stroke-width="2"/>
+<circle cx="785.9184507565867" cy="257" r="5" fill="#00796f" stroke="white"><title>Donor 1, +0.14969</title></circle>
+<circle cx="644.2824713385537" cy="260" r="5" fill="#00796f" stroke="white"><title>Donor 2, +0.07313</title></circle>
+<circle cx="773.4932921759237" cy="263" r="5" fill="#00796f" stroke="white"><title>Donor 3, +0.14297</title></circle>
+<circle cx="729.8826533935129" cy="266" r="5" fill="#00796f" stroke="white"><title>Donor 4, +0.11940</title></circle>
+<circle cx="759.0085335243186" cy="269" r="5" fill="#00796f" stroke="white"><title>Donor 5, +0.13514</title></circle>
+<text x="27" y="302" text-anchor="start" font-size="15" font-weight="400">scFoundation · native</text>
+<text x="871" y="302" text-anchor="end" font-size="15" font-weight="700">-0.07970</text>
+<path d="M267.7970257600885 297 H457.7917360279462" stroke="#8297ac" stroke-width="2"/>
+<circle cx="457.7917360279462" cy="291" r="5" fill="#ad5136" stroke="white"><title>Donor 1, -0.02768</title></circle>
+<circle cx="296.04226746800566" cy="294" r="5" fill="#ad5136" stroke="white"><title>Donor 2, -0.11511</title></circle>
+<circle cx="398.17477141740324" cy="297" r="5" fill="#ad5136" stroke="white"><title>Donor 3, -0.05991</title></circle>
+<circle cx="387.9938049971682" cy="300" r="5" fill="#ad5136" stroke="white"><title>Donor 4, -0.06541</title></circle>
+<circle cx="267.7970257600885" cy="303" r="5" fill="#ad5136" stroke="white"><title>Donor 5, -0.13038</title></circle>
+<text x="27" y="336" text-anchor="start" font-size="15" font-weight="400">scFoundation · shared</text>
+<text x="871" y="336" text-anchor="end" font-size="15" font-weight="700">-0.03780</text>
+<path d="M410.72874787126915 331 H465.6628896239902" stroke="#8297ac" stroke-width="2"/>
+<circle cx="457.9065923558064" cy="325" r="5" fill="#ad5136" stroke="white"><title>Donor 1, -0.02762</title></circle>
+<circle cx="418.3256908078836" cy="328" r="5" fill="#ad5136" stroke="white"><title>Donor 2, -0.04901</title></circle>
+<circle cx="442.7148718886784" cy="331" r="5" fill="#ad5136" stroke="white"><title>Donor 3, -0.03583</title></circle>
+<circle cx="410.72874787126915" cy="334" r="5" fill="#ad5136" stroke="white"><title>Donor 4, -0.05312</title></circle>
+<circle cx="465.6628896239902" cy="337" r="5" fill="#ad5136" stroke="white"><title>Donor 5, -0.02343</title></circle>
+</g></svg>
