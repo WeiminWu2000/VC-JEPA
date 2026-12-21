@@ -1,0 +1,9 @@
+# Wilk external evaluation
+
+Locked before scoring this cohort. Primary method C is the standalone P4 adapter trained with the clean input penalty and JEPA. B is the identical training recipe without JEPA. Use the exported 50-dimensional unit vectors on complete inputs. No extra fusion, fitting, label mapping or tuning. All models were trained before the new cohort was downloaded.
+
+Use the Wilk subset of the CELLxGENE PBMC release, raw/X integer counts, raw/var feature_name, summing duplicate symbols. Use the supplied cell_type_coarse field as the broad annotation analogous to celltype.l1. Remove missing, unknown or unassigned annotations uniformly at scoring. Use all 13 donor_id groups including both C1 samples together. Exclude cells with fewer than 100 expressed scGPT genes, take at most 2,000 per person in the same SHA256 order as Kang. Follow the same gene remapping, zero fill, and P4-trained PCA transformations. No institution or public checkpoint overlap guarantee.
+
+Compare with all Kang references including native and shared PCA and scFoundation, frozen scGPT, P4 reconstruction, pilot reconstruction and EMA JEPA, untrained fusion, standalone direct adapters and both previous Kang fusion arms. Do not substitute a reference for the primary after scoring. Use the pilot exact 15-neighbor graph, Leiden fixed seed 42 and resolution 1, and per-person AvgBIO. Average seeds 17, 42 and 73 within each donor, then average donors equally.
+
+First test C vs B. Require positive mean differences and one-sided exact paired sign p below 0.05 for every comparator to claim joint superiority. Ties count as nonwins. At least 10 of 13 wins are required (378/8192). Global intersection-union p is the largest component p. Report component tests as unadjusted and show all results. Do not pool with Hao or Kang. This is a local analysis plan, not a registry submission.

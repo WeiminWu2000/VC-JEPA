@@ -40,3 +40,6 @@ __pycache__/
 /pipeline/followup/development/anchored/
 /pipeline/followup/development/robustness.json
 /pipeline/followup/development/clean_check.json
+
+/pipeline/wilk/cache/
+/pipeline/wilk/results/
