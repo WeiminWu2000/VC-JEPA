@@ -55,3 +55,13 @@ JEPA helped on all five held-out donors. The average gain was 0.03749 AvgBIO. Ye
 That leaves a narrower finding. Predicting a clean neighborhood helped this particular adapter on the five-donor split. For the original pilot, the simpler approach of updating the last scGPT block still gave us the strongest JEPA result.
 
 [Inspect each comparison and the exact donor test](results/followup/README.md)
+
+## Does the gain travel to another cohort?
+
+We took a model trained on one Hao donor and applied it to eight people from the Kang study. This time the model predicted 50 clean RNA coordinates. We combined its output with the original scGPT representation and gave the reconstruction control the same combination.
+
+All eight donors improved with JEPA. The smallest gain was 0.00401 AvgBIO and the largest was 0.04562. Averaged across donors, the score rose from 0.52897 to 0.56042.
+
+The harder question was whether we needed a trained adapter at all. Combining PCA and frozen scGPT directly scored 0.57951. PCA on the sampled genes alone reached 0.59665. The loss clearly helped the adapter, yet a simpler representation still recovered the annotated groups more accurately.
+
+[See the external results for all eight donors](results/kang/README.md)

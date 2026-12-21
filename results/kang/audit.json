@@ -1,0 +1,18 @@
+{
+  "sha": "e6a5adac64dcdeb36eaba27db49b63e0c64bb0ed4a64c6705971506b41c39830",
+  "cells": 14047,
+  "counts": [
+    2000,
+    1042,
+    2000,
+    2000,
+    1005,
+    2000,
+    2000,
+    2000
+  ],
+  "vocab_overlap": 13930,
+  "excluded": 97,
+  "native_hvg_overlap": 1541,
+  "shared_hvg_overlap": 1748
+}
