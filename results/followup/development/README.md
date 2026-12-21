@@ -82,3 +82,21 @@ After the direct model run, use the same pipeline environment.
 .venv/bin/python followup/development/robustness.py
 .venv/bin/python followup/development/export.py --anchored
 ```
+
+## What changes when the input is complete?
+
+The primary evaluation uses complete inputs. We therefore built the same 15-neighbor graph and Leiden partition within the 1,000 P4 development cells, excluding self. The earlier recovery analysis retrieves neighbors from 10,000 fitting cells, which explains the different overlap figures.
+
+| Model | Neighbor overlap with PCA | Partition ARI vs PCA | Relative prediction error ↓ |
+|---|---:|---:|---:|
+| PCA | 100.00% | 1.0000 | 1.04394 |
+| Direct control | 29.60% | 0.5656 | 1.04458 |
+| Direct JEPA | 54.99% | 0.6840 | 1.04440 |
+| Clean penalty control | 98.44% | 0.9905 | 1.04379 |
+| Clean penalty JEPA | 94.94% | 0.8822 | 1.04383 |
+
+We also predicted expression of 588 genes absent from both the scGPT vocabulary and the native PCA feature set. Each gene was detected in at least 100 fitting cells. Counts were normalized to 10,000 per cell, log-transformed with log1p and standardized using fitting-cell statistics. The expression measurements still contribute to the library size denominator. We divided the summed squared error of the 15-neighbor mean by that of the training mean. Values above one favor the training mean. No representation beat that simple reference.
+
+The clean penalty preserved the PCA graph. The two matched arms differed on only about 5% of neighbor positions by set overlap, yet their partition ARI ranged from 0.832 to 0.973. This leaves the direction of any change in cell-type accuracy unresolved. We did not reuse the Kang labels for model selection or another significance test.
+
+Run `.venv/bin/python followup/development/clean_check.py` from the pipeline environment after both exports. [Full clean-input measurements](clean_check.json)

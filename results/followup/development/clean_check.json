@@ -1,0 +1,134 @@
+{
+  "genes": 588,
+  "cells": 1000,
+  "models": {
+    "PCA": {
+      "clusters": 8,
+      "neighbor_mse_ratio": 1.0439390904635504
+    },
+    "scGPT": {
+      "clusters": 8,
+      "neighbor_mse_ratio": 1.0429667264727986
+    },
+    "denoiseB17": {
+      "clusters": 10,
+      "neighbor_mse_ratio": 1.0442630369637345,
+      "vs_PCA": {
+        "overlap": 0.29686666666666667,
+        "partition_ari": 0.5845214629982407
+      }
+    },
+    "denoiseC17": {
+      "clusters": 9,
+      "neighbor_mse_ratio": 1.0441804319635695,
+      "vs_PCA": {
+        "overlap": 0.5513333333333333,
+        "partition_ari": 0.6852975909378969
+      },
+      "vs_control": {
+        "overlap": 0.4437333333333333,
+        "partition_ari": 0.6231046536192129
+      }
+    },
+    "denoiseB42": {
+      "clusters": 10,
+      "neighbor_mse_ratio": 1.044756925382045,
+      "vs_PCA": {
+        "overlap": 0.2976,
+        "partition_ari": 0.5441298879059407
+      }
+    },
+    "denoiseC42": {
+      "clusters": 10,
+      "neighbor_mse_ratio": 1.0448344927825823,
+      "vs_PCA": {
+        "overlap": 0.55,
+        "partition_ari": 0.687168175895909
+      },
+      "vs_control": {
+        "overlap": 0.4604666666666667,
+        "partition_ari": 0.6374878226175527
+      }
+    },
+    "denoiseB73": {
+      "clusters": 10,
+      "neighbor_mse_ratio": 1.0447104655843449,
+      "vs_PCA": {
+        "overlap": 0.2934,
+        "partition_ari": 0.5682404048301104
+      }
+    },
+    "denoiseC73": {
+      "clusters": 9,
+      "neighbor_mse_ratio": 1.044182516813918,
+      "vs_PCA": {
+        "overlap": 0.5484,
+        "partition_ari": 0.679645360163671
+      },
+      "vs_control": {
+        "overlap": 0.4536,
+        "partition_ari": 0.6093381953164383
+      }
+    },
+    "anchoredB17": {
+      "clusters": 8,
+      "neighbor_mse_ratio": 1.0437235015539454,
+      "vs_PCA": {
+        "overlap": 0.9840666666666666,
+        "partition_ari": 0.9878469286014995
+      }
+    },
+    "anchoredC17": {
+      "clusters": 8,
+      "neighbor_mse_ratio": 1.0440706976135872,
+      "vs_PCA": {
+        "overlap": 0.9488666666666666,
+        "partition_ari": 0.9690380373058703
+      },
+      "vs_control": {
+        "overlap": 0.9478666666666666,
+        "partition_ari": 0.9728824572483573
+      }
+    },
+    "anchoredB42": {
+      "clusters": 8,
+      "neighbor_mse_ratio": 1.0438042900312112,
+      "vs_PCA": {
+        "overlap": 0.984,
+        "partition_ari": 0.9939088562113746
+      }
+    },
+    "anchoredC42": {
+      "clusters": 9,
+      "neighbor_mse_ratio": 1.0437885861421865,
+      "vs_PCA": {
+        "overlap": 0.9486,
+        "partition_ari": 0.8382471148657487
+      },
+      "vs_control": {
+        "overlap": 0.947,
+        "partition_ari": 0.8318540502217977
+      }
+    },
+    "anchoredB73": {
+      "clusters": 8,
+      "neighbor_mse_ratio": 1.0438478394633863,
+      "vs_PCA": {
+        "overlap": 0.9852666666666666,
+        "partition_ari": 0.9898611424283734
+      }
+    },
+    "anchoredC73": {
+      "clusters": 9,
+      "neighbor_mse_ratio": 1.0436435935020105,
+      "vs_PCA": {
+        "overlap": 0.9506666666666667,
+        "partition_ari": 0.8393451759452896
+      },
+      "vs_control": {
+        "overlap": 0.9486,
+        "partition_ari": 0.8505390907533805
+      }
+    }
+  }
+}
