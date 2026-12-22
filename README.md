@@ -2,7 +2,7 @@
 
 **Can cells find their own kind?** We tested whether predicting a clean cell representation from partially masked RNA improves the cell embeddings learned by [scGPT whole-human](https://github.com/bowang-lab/scGPT).
 
-[Read the blog](blog.md) · [Download the offline demo](https://raw.githubusercontent.com/WeiminWu2000/Cell-JEPA/main/demo/index.html) · [Methods and results](REPORT.md) · [Reproduce the pilot](#reproduce-the-pilot)
+[Read the blog](blog.md) · [Download the offline demo](https://raw.githubusercontent.com/WeiminWu2000/VC-JEPA/main/demo/index.html) · [Methods and results](REPORT.md) · [Reproduce the pilot](#reproduce-the-pilot)
 
 **Wilk external validation.** On 25,020 cells from 13 donors, the clean-penalty adapter gained 0.00632 AvgBIO with JEPA (11/13 donor wins, one-sided p = 0.01123). Frozen scGPT plus PCA led at 0.63459 versus 0.62594 for JEPA. [See all 15 models and verify the results](results/wilk/README.md).
 
@@ -55,7 +55,7 @@ The default view is the first test donor and seed 42. Cluster colors are local t
 After cloning, check the published numbers with Python 3.10+ and no additional downloads or GPU.
 
 ```bash
-git clone https://github.com/WeiminWu2000/Cell-JEPA.git vc-jepa
+git clone https://github.com/WeiminWu2000/VC-JEPA.git vc-jepa
 cd vc-jepa
 python check_results.py
 ```
