@@ -1,6 +1,6 @@
 # Can cells find their own kind?
 
-**vc-jepa · Research notes · Weimin Wu**
+**VC-JEPA · Research notes · Weimin Wu**
 
 *Adding a second prediction task to scGPT improved cell-type clustering in all three training seeds. Why does the first map look like a loss?*
 
