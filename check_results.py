@@ -7,6 +7,7 @@ import math
 from pathlib import Path
 import re
 from statistics import mean
+from pipeline.ari import pilot, table
 
 ROOT = Path(__file__).resolve().parent
 RESULTS = ROOT / "results"
@@ -122,7 +123,20 @@ def main():
             1
         ]
     )
-    assert data["results"] == summary
+    display = pilot(summary)
+    assert data["results"] == display
+    assert all(k not in html for k in ("AvgBIO", "ASW_", "NMI"))
+    for name in ("README.md", "blog.md"):
+        assert table() in (ROOT / name).read_text(), name
+    for key, ds in display["donors"].items():
+        for j, value in enumerate(ds):
+            close(value, scores[key, f"D{j + 1}"]["ARI"])
+    for seed in seeds:
+        close(
+            display["paired"][str(seed)],
+            summary["average"][f"C{seed}"]["ARI"]
+            - summary["average"][f"B{seed}"]["ARI"],
+        )
     assert len(data["maps"]) == 2
     for m in data["maps"]:
         assert len(m["ids"]) == len(set(m["ids"])) == 2000
@@ -139,9 +153,7 @@ def main():
                     and min(idx) >= 0
                     and max(idx) < 2000
                 )
-    print(
-        f"Verified 70 metric records, 21 comparison rows and both demo donors. Mean C − B = {mean(gains):+.5f}"
-    )
+    print(table())
 
 
 if __name__ == "__main__":

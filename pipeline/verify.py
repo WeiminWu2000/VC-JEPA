@@ -1,5 +1,9 @@
+from ari import pilot
 from common import Path, read, save, sha, np
-import csv, json, os, re
+import csv
+import json
+import os
+import re
 from PIL import Image
 from playwright.sync_api import sync_playwright
 from scipy.spatial.distance import cdist
@@ -13,7 +17,7 @@ def check_data():
         ]
     )
     s = read("runs/eval/summary.json")
-    assert data["results"] == s and Path("demo/effect.svg").read_text() in html
+    assert data["results"] == pilot(s) and Path("demo/effect.svg").read_text() in html
     p = read("protocol.json")
     assert p == read("protocol.yaml")
     for file, h in p["files"].items():
@@ -99,7 +103,7 @@ def browser_test(browser, data, mobile):
     for key, values in data["results"]["average"].items():
         cells = page.locator(f'tr[data-key="{key}"] td').all_inner_texts()
         assert cells[1:] == [
-            f"{values[k]:.5f}" for k in ["NMI", "ARI", "ASW_scaled", "AvgBIO"]
+            f"{v:.5f}" for v in [*data["results"]["donors"][key], values]
         ]
 
     def act(loc, **kw):
@@ -108,6 +112,11 @@ def browser_test(browser, data, mobile):
     for j, d in enumerate(data["maps"]):
         if j:
             page.select_option("#donor", str(j))
+        for i, key in enumerate(("A", "B42", "C42")):
+            assert (
+                page.inner_text(f"#score{i}")
+                == f"ARI {data['results']['donors'][key][j]:.5f}"
+            )
         assert page.inner_text("#cell") == "Cell " + d["ids"][0]
         assert page.inner_text("#reveal") == "Reveal cell types"
         act(page.locator("#reveal"))

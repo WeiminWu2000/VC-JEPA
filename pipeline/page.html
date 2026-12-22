@@ -13,11 +13,11 @@
 <div class="tools"><select id="donor" aria-label="Test donor"><option value="0">Donor 1</option><option value="1">Donor 2</option></select><button type="button" id="reveal" aria-pressed="false">Reveal cell types</button></div></header>
 <div id="panels"></div>
 <div class="controls"><div><strong id="cell"></strong> &nbsp; <span id="mode"></span></div><div id="legend"></div></div>
-<div class="bottom"><section><div class="effect"><h2>Paired effect &nbsp;·&nbsp; C − B</h2><b id="mean"></b></div>
+<div class="bottom"><section><div class="effect"><h2>Paired ARI change &nbsp;·&nbsp; C − B</h2><b id="mean"></b></div>
 <p class="summary" id="effectText"></p>@@SVG@@</section>
-<section><h2>AvgBIO by run</h2><p class="note">Equal weight per donor. Higher scores indicate closer agreement with cell types.</p>
-<div class="table"><table><thead><tr><th>Run</th><th>NMI</th><th>ARI</th><th>ASW¹</th><th>AvgBIO</th></tr></thead><tbody id="scores"></tbody></table></div></section></div>
-<footer>Maps show clean RNA inputs for one donor. B and C use seed 42. Independent UMAPs are aligned by cell ID for display only. Global distances and movements across maps have no biological interpretation.<br>¹ ASW is scaled to (1 + silhouette) / 2. AvgBIO averages NMI, ARI and scaled ASW in embedding space. Source · Hao et al. (2021), GSE164378 · A. J. Ashford, UniVI RNA release, CC BY 4.0.</footer>
+<section><h2>ARI by run</h2><p class="note">Equal weight per donor. Higher scores indicate closer agreement with cell types.</p>
+<div class="table"><table><thead><tr><th>Run</th><th>Donor 1</th><th>Donor 2</th><th>Mean ARI</th></tr></thead><tbody id="scores"></tbody></table></div></section></div>
+<footer>Maps show clean RNA inputs for one donor. B and C use seed 42. Independent UMAPs are aligned by cell ID for display only. Global distances and movements across maps have no biological interpretation.<br>ARI is the adjusted Rand index. Source · Hao et al. (2021), GSE164378 · A. J. Ashford, UniVI RNA release, CC BY 4.0.</footer>
 </main>
 <script id="payload" type="application/json">@@JSON@@</script>
 <script>
@@ -29,10 +29,10 @@ const color=(a,i)=>revealed?palette[data.types.indexOf(current.labels[i])]:palet
 const signed=x=>(x>=0?'+':'−')+Math.abs(x).toFixed(5);
 const s=data.results;
 $('mean').textContent=signed(s.mean);
-$('effectText').textContent='Mean change in AvgBIO across '+Object.keys(s.paired).length+' paired seeds · '+s.positive+' positive. Zero marks no change.';
+$('effectText').textContent='Mean change in ARI across '+Object.keys(s.paired).length+' paired seeds · '+s.positive+' positive. Zero marks no change.';
 for (const [k,r] of Object.entries(s.average)){
  const row=document.createElement('tr');row.dataset.key=k;
- [k==='A'?'A · Original':k[0]+' · '+k.slice(1),...['NMI','ARI','ASW_scaled','AvgBIO'].map(m=>r[m].toFixed(5))].forEach(v=>{const cell=document.createElement('td');cell.textContent=v;row.append(cell)});
+ [k==='A'?'A · Original':k[0]+' · '+k.slice(1),...[...s.donors[k],r].map(v=>v.toFixed(5))].forEach(v=>{const cell=document.createElement('td');cell.textContent=v;row.append(cell)});
  $('scores').append(row);
 }
 function draw(a,j){
@@ -52,7 +52,7 @@ function draw(a,j){
  circle(selected,8,'#fff','#102b33',2.6);circle(selected,5,color(a,selected));
  $('match'+j).textContent=revealed?neighbors.filter(i=>current.labels[i]===current.labels[selected]).length+' / 15 same type':'15 neighbors';
  $('detail'+j).textContent=revealed?current.labels[selected]:'Local cluster '+(a.clusters[selected]+1);
- $('score'+j).textContent='AvgBIO '+s.donors[keys[j]][Number($('donor').value)].AvgBIO.toFixed(4);
+ $('score'+j).textContent='ARI '+s.donors[keys[j]][Number($('donor').value)].toFixed(5);
 }
 function paint(){
  $('cell').textContent='Cell '+current.ids[selected];

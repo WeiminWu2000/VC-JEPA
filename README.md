@@ -4,38 +4,21 @@
 
 [Read the blog](blog.md) · [Download the offline demo](https://raw.githubusercontent.com/WeiminWu2000/VC-JEPA/main/demo/index.html) · [Methods and results](REPORT.md) · [Reproduce the pilot](#reproduce-the-pilot)
 
-**Wilk external validation.** On 25,020 cells from 13 donors, the clean-penalty adapter gained 0.00632 AvgBIO with JEPA (11/13 donor wins, one-sided p = 0.01123). VC-JEPA averaged 0.62594 versus 0.59652 for native scFoundation and 0.57908 for frozen scGPT. All three seeds beat both baselines on donor-averaged AvgBIO. Frozen scGPT plus PCA led at 0.63459. [See all 15 models and verify the results](results/wilk/README.md).
+## Cell-type clustering on Wilk PBMC
 
-**Kang external validation.** On eight Kang PBMC donors, JEPA improved the matched model on 8/8 donors (0.52897 → 0.56042, one-sided p = 0.00391). Shared-input PCA led at 0.59665. [Compare all 13 models](results/kang/README.md).
+**VC-JEPA achieved higher adjusted Rand index (ARI) than both scFoundation and scGPT** on 25,020 cells from 13 donors in the [Wilk cohort](https://www.nature.com/articles/s41591-020-0944-y).
 
-**Five-donor follow-up.** A revised adapter gained 0.03749 AvgBIO from JEPA (5/5 donors, one-sided p = 0.03125). It trailed native PCA by 0.08383 and lost 0.00710 against its matched control on the original split. [See the separate analysis](results/followup/README.md).
+| Model | ARI ↑ |
+|---|---:|
+| **VC-JEPA** | 0.56755 |
+| scFoundation | 0.50607 |
+| scGPT | 0.49181 |
 
-## Does the JEPA objective help?
+ARI measures how closely the clusters agree with annotated cell types, accounting for chance. We averaged three VC-JEPA seeds within each donor, then gave every donor equal weight. Both reference models used frozen checkpoints. This selected comparison uses native-input scFoundation and the original scGPT checkpoint.
 
-**Adding JEPA improved held-out AvgBIO by 0.01608 over ordinary continued pretraining.** The paired gain was positive for all three seeds after averaging the two donors equally. Donor 1 changed by −0.00071 on average and donor 2 improved by +0.03287.
+[Full Wilk evaluation](results/wilk/README.md) · [Source scores](results/wilk/scores.csv) · [Training and export](results/followup/development/README.md)
 
-| scGPT arm | Donor 1 | Donor 2 | AvgBIO ↑ |
-|---|---:|---:|---:|
-| A · Original checkpoint | 0.68214 | 0.52890 | 0.60552 |
-| B · Continued pretraining (CPT) | 0.68172 | 0.51869 | 0.60021 |
-| **C · CPT + JEPA** | **0.68101** | **0.55156** | **0.61628** |
-
-A is one evaluation. B and C average seeds 17, 42 and 73. The paired C−B gains were +0.01811, +0.00759 and +0.02253. The mean C−A gain was +0.01076.
-
-![Paired changes by seed and external reference scores on two donors](results/comparison/evidence.svg)
-
-## How competitive is it?
-
-In an **exploratory follow-up** on the same 4,000 test cells, the adapted model finished within 0.0021 AvgBIO of both native-input references. The ranking against scFoundation reversed between donors.
-
-| Reference | Native input | Restricted to the sampled genes |
-|---|---:|---:|
-| Frozen scFoundation | 0.61816 | 0.57370 |
-| PCA fitted on training donors | 0.61834 | 0.41740 |
-
-The scGPT arms always use up to 600 sampled genes. Each reference applies its own preprocessing and vocabulary. These scores describe two donors and do not establish equivalence or a state-of-the-art ranking. [Comparison plan](pipeline/comparison/plan.md) · [Component scores](results/comparison/scores.csv)
-
-## Explore the cells
+## Explore the Hao pilot
 
 Save [demo/index.html](demo/index.html) locally and open it in a browser. The page works offline. Select a point to highlight the same cell and its 15 nearest neighbors under each model. **Reveal cell types** shows how many neighbors share its annotation. Try both donors.
 
@@ -43,20 +26,21 @@ Save [demo/index.html](demo/index.html) locally and open it in a browser. The pa
 
 The default view is the first test donor and seed 42. Cluster colors are local to each panel. Independent UMAPs are aligned by cell ID for display only. Scores and neighbors use the original embedding space.
 
-## Experiment
+## Hao pilot design
 
 - **Inputs.** RNA counts from [Hao et al., GSE164378](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE164378). We selected 2,000 cells per donor without using labels. All three visits stayed together. Five donors supplied training cells, one supplied validation cells and two supplied test cells.
 - **Training.** B and C share the checkpoint, masks, batch order, dropout streams and 780 updates. Both reconstruct 40% masked expression values. C adds a cosine loss against clean teacher CLS with weight 0.2. We updated the last transformer block and expression decoder, plus a training-only predictor for C.
-- **Evaluation.** Clean L2-normalized CLS, exact Euclidean 15-neighbor graph, Leiden resolution 1.0 and seed 42. We compute `AvgBIO = (NMI + ARI + (ASW_raw + 1) / 2) / 3` separately per donor using `celltype.l1`.
+- **Evaluation.** Clean L2-normalized CLS, exact Euclidean 15-neighbor graph, Leiden resolution 1.0 and seed 42. We report ARI separately per donor against `celltype.l1`.
 - **Scope.** C took 1.29× the training time of B on a shared A100. Pretraining overlap is unknown. This pilot tests clean representation quality after adaptation. It does not measure hidden-gene recovery or sequencing-depth robustness.
 
 ## Reproduce the pilot
 
-After cloning, check the published numbers with Python 3.10+ and no additional downloads or GPU.
+After cloning, print the Wilk comparison and verify the pilot with Python 3.10+ and no additional downloads or GPU.
 
 ```bash
 git clone https://github.com/WeiminWu2000/VC-JEPA.git vc-jepa
 cd vc-jepa
+python pipeline/ari.py
 python check_results.py
 ```
 

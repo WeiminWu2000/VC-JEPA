@@ -1,3 +1,4 @@
+from ari import pilot
 from common import np, read, Path, sha
 from scipy.linalg import orthogonal_procrustes
 import json
@@ -63,7 +64,7 @@ def effect(s):
         return 312 + 220 * d / lim
 
     buf = [
-        '<svg xmlns="http://www.w3.org/2000/svg" class="chart" viewBox="0 0 650 160" role="img" aria-label="Paired AvgBIO change by donor and seed" font-family="DejaVu Sans,sans-serif" font-size="14" fill="#2d4648">'
+        '<svg xmlns="http://www.w3.org/2000/svg" class="chart" viewBox="0 0 650 160" role="img" aria-label="Paired ARI change by donor and seed" font-family="DejaVu Sans,sans-serif" font-size="14" fill="#2d4648">'
     ]
 
     def line(a, b, y, color, width=1):
@@ -108,7 +109,7 @@ def effect(s):
 
 
 def main():
-    s = read("runs/eval/summary.json")
+    s = pilot(read("runs/eval/summary.json"))
     maps = layouts()
     payload = dict(
         results=s, maps=maps, types=sorted(set(t for m in maps for t in m["labels"]))
@@ -127,7 +128,7 @@ def main():
         )
     )
     Path("demo/caption.txt").write_text(
-        f"Can cells find their own kind? Donor 1, seed 42 for CPT and CPT + JEPA. Colors denote local Leiden clusters. Rings mark one matched cell and its 15 nearest neighbors per model. Independent UMAPs were aligned by cell ID for display only. Cross-map distances and movements have no biological interpretation. Mean paired AvgBIO change across both donors and all seeds was {s['mean']:+.5f}.\n"
+        f"Can cells find their own kind? Donor 1, seed 42 for CPT and CPT + JEPA. Colors denote local Leiden clusters. Rings mark one matched cell and its 15 nearest neighbors per model. Independent UMAPs were aligned by cell ID for display only. Cross-map distances and movements have no biological interpretation. Mean paired ARI change across both donors and all seeds was {s['mean']:+.5f}.\n"
     )
 
 

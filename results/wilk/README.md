@@ -75,7 +75,7 @@ To recompute the embeddings, reproduce the [Hao follow-up](../followup/README.md
 
 ### Replay the two foundation model comparisons
 
-The default diagnostic reads the published scores. A replay of all 65 model–donor scores matched the published metrics within 0.000001. For a cache-independent check of the scoring step, use the original frozen input files and the project Python environment. Set the argument to the pipeline directory containing the original Wilk cache and exported adapters. The command checks file hashes, donor assignment, cell order and scFoundation input lengths. It reloads all three VC-JEPA adapters, reuses the frozen backbone embeddings, rebuilds 65 graphs and checks each score within 0.000001. It never reads cached per-donor metric files. The original binary artifacts are not included in Git.
+The default diagnostic checks the archived contrasts and displays the selected ARI comparison. A replay of all 65 model–donor scores matched the published metrics within 0.000001. For a cache-independent check of the scoring step, use the original frozen input files and the project Python environment. Set the argument to the pipeline directory containing the original Wilk cache and exported adapters. The command checks file hashes, donor assignment, cell order and scFoundation input lengths. It reloads all three VC-JEPA adapters, reuses the frozen backbone embeddings, rebuilds 65 graphs and checks each score within 0.000001. It never reads cached per-donor metric files. The original binary artifacts are not included in Git.
 
 ```bash
 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python results/wilk/diagnose.py --replay pipeline

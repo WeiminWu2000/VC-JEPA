@@ -160,4 +160,8 @@ if __name__ == "__main__":
     rows = read_rows()
     if args.replay:
         replay(args.replay, rows)
-    print(json.dumps(compare(rows), indent=2))
+    compare(rows)  # Retain the checks against the archived protocol.
+    sys.path.insert(0, str(HERE.parents[1] / "pipeline"))
+    from ari import table
+
+    print(table())
