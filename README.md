@@ -4,7 +4,7 @@
 
 [Read the blog](blog.md) · [Download the offline demo](https://raw.githubusercontent.com/WeiminWu2000/VC-JEPA/main/demo/index.html) · [Methods and results](REPORT.md) · [Reproduce the pilot](#reproduce-the-pilot)
 
-**Wilk external validation.** On 25,020 cells from 13 donors, the clean-penalty adapter gained 0.00632 AvgBIO with JEPA (11/13 donor wins, one-sided p = 0.01123). Frozen scGPT plus PCA led at 0.63459 versus 0.62594 for JEPA. [See all 15 models and verify the results](results/wilk/README.md).
+**Wilk external validation.** On 25,020 cells from 13 donors, the clean-penalty adapter gained 0.00632 AvgBIO with JEPA (11/13 donor wins, one-sided p = 0.01123). VC-JEPA averaged 0.62594 versus 0.59652 for native scFoundation and 0.57908 for frozen scGPT. All three seeds beat both baselines on donor-averaged AvgBIO. Frozen scGPT plus PCA led at 0.63459. [See all 15 models and verify the results](results/wilk/README.md).
 
 **Kang external validation.** On eight Kang PBMC donors, JEPA improved the matched model on 8/8 donors (0.52897 → 0.56042, one-sided p = 0.00391). Shared-input PCA led at 0.59665. [Compare all 13 models](results/kang/README.md).
 
