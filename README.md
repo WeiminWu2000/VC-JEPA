@@ -1,4 +1,4 @@
-# vc-jepa
+# VC-JEPA
 
 **Can cells find their own kind?** We tested whether predicting a clean cell representation from partially masked RNA improves the cell embeddings learned by [scGPT whole-human](https://github.com/bowang-lab/scGPT).
 
