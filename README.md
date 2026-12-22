@@ -1,4 +1,4 @@
-# Cell-JEPA
+# vc-jepa
 
 **Can cells find their own kind?** We tested whether predicting a clean cell representation from partially masked RNA improves the cell embeddings learned by [scGPT whole-human](https://github.com/bowang-lab/scGPT).
 
@@ -49,8 +49,8 @@ The default view is the first test donor and seed 42. Cluster colors are local t
 After cloning, check the published numbers with Python 3.10+ and no additional downloads or GPU.
 
 ```bash
-git clone https://github.com/WeiminWu2000/Cell-JEPA.git
-cd Cell-JEPA
+git clone https://github.com/WeiminWu2000/Cell-JEPA.git vc-jepa
+cd vc-jepa
 python check_results.py
 ```
 
